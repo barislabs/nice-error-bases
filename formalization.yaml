@@ -36,7 +36,8 @@ related_formalizations:
     note: >-
       The definitions, both statements and the lemmas on monomial matrices, including that a nice
       error basis of shift-and-multiply type is monomial, are copied from this file (Apache-2.0).
-      The two theorems have no proof there. LatinSquare comes from the same repository.
+      The two theorems have no proof there. LatinSquare comes from the same repository. The proof of
+      the helper lemma latinSquarePermMatrix_apply was rewritten here; its statement is unchanged.
 status:
   scope: >-
     Existence of one nice error basis (dimension 165) that is not monomial, and the resulting

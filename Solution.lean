@@ -5,7 +5,8 @@ The definitions and the statements are copied from Google DeepMind's formal-conj
 FormalConjectures/OpenQuantumProblems/6.lean and
 FormalConjecturesForMathlib/Combinatorics/LatinSquare.lean at commit 384a0d0e
 (Copyright 2026 The Formal Conjectures Authors, Apache-2.0).
-So are the lemmas on monomial matrices before the namespace `NiceErrorBasis`.
+So are the lemmas on monomial matrices before the namespace `NiceErrorBasis`. The proof of the
+helper lemma `latinSquarePermMatrix_apply` was rewritten here; its statement is unchanged.
 
 The proof is by barislabs, whose AI agents wrote and reviewed it.
 -/
@@ -113,14 +114,9 @@ noncomputable def latinSquarePermMatrix {d : ℕ} (L : LatinSquare d) (j : Fin d
 /-- Entry formula for `latinSquarePermMatrix L j`. -/
 theorem latinSquarePermMatrix_apply {d : ℕ} (L : LatinSquare d) (j r k : Fin d) :
     latinSquarePermMatrix L j r k = if r = L.mat j k then 1 else 0 := by
-  simp only [latinSquarePermMatrix, Equiv.Perm.permMatrix, Equiv.Perm.inv_def,
-    PEquiv.toMatrix_apply, Equiv.toPEquiv_apply, Option.mem_def, Option.some.injEq]
-  split_ifs with h1 h2 h2
-  · rfl
-  · exact absurd (by simpa [latinSquareRowPerm] using (Equiv.symm_apply_eq _).mp h1) h2
-  · exact absurd ((Equiv.symm_apply_eq (latinSquareRowPerm L j)).mpr
-      (by simpa [latinSquareRowPerm] using h2)) h1
-  · rfl
+  have h : (latinSquareRowPerm L j).symm r = k ↔ r = L.mat j k :=
+    Equiv.symm_apply_eq (latinSquareRowPerm L j)
+  exact (PEquiv.toMatrix_apply _ r k).trans (if_congr (Option.mem_some_iff.trans h) rfl rfl)
 
 /-- The $(i, j)$-th matrix $E_{ij} = P_j \operatorname{diag}(H^{(j)}_{i,0}, \dots,
 H^{(j)}_{i,d-1})$ of a shift-and-multiply basis determined by a Latin square `L` and a family

@@ -50,7 +50,8 @@ The proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.
 - The theorem is due to Andreas Klappenecker and Martin Rötteler, who were not involved here.
 - The definitions, the statements and the lemmas on monomial matrices come from Google DeepMind's
   [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/OpenQuantumProblems/6.lean)
-  (Apache-2.0), where the two theorems are stated without a proof.
+  (Apache-2.0), where the two theorems are stated without a proof. We rewrote the short proof of one
+  helper lemma, `latinSquarePermMatrix_apply`, so that both files compile to the same term.
 - Baris Ari directed the project. barislabs's AI agents, running on Claude Opus 5.6, wrote the rest of
   the Lean proofs and this text. Separate agents on the same model reviewed the proofs.
 

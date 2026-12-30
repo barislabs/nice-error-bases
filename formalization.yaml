@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "Nice error bases that are not of shift-and-multiply type (Klappenecker and Rötteler)"
+  description: >-
+    A nice error basis is an orthogonal basis of unitary d x d matrices indexed by a finite group of
+    order d^2 that multiplies like the group up to phases. Open Quantum Problem 6 asked whether every
+    nice error basis is equivalent to a shift-and-multiply basis. This project proves in Lean 4 the
+    negative answer, due to Andreas Klappenecker and Martin Rötteler, in the stronger form that some
+    nice error basis in dimension 165 cannot be conjugated to monomial matrices by any unitary.
+  authors: ["Baris Ari"]
+  responsible_maintainers: ["Baris Ari"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "math.GR"]
+  msc2020: ["81P45", "20C25", "94B60"]
+sources:
+  - title: "On the monomiality of nice error bases"
+    authors: ["Andreas Klappenecker", "Martin Rötteler"]
+    type: paper
+    id: "https://arxiv.org/abs/quant-ph/0301078"
+    location: "IEEE Trans. Inform. Theory 51 (2005), 1084-1089"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: >-
+      The theorem and the dimension 165 are theirs. The proving agent worked from the known result
+      without reading the paper's proof. Reviewing agents later read much of arXiv version 1: the
+      construction there is essentially the same and the argument is closely related. The published
+      version was not read. No novelty is claimed.
+  - title: "Open Quantum Problems, Problem 6: Nice error bases"
+    type: other
+    id: "https://oqp.iqoqi.oeaw.ac.at/nice-error-bases"
+    relationship: background
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/OpenQuantumProblems/6.lean"
+    relationship: adapts
+    note: >-
+      The definitions, both statements and the lemmas on monomial matrices, including that a nice
+      error basis of shift-and-multiply type is monomial, are copied from this file (Apache-2.0).
+      The two theorems have no proof there. LatinSquare comes from the same repository.
+status:
+  scope: >-
+    Existence of one nice error basis (dimension 165) that is not monomial, and the resulting
+    negative answer to Open Quantum Problem 6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Lean, Mathlib, scripted checks, separate proving and reviewing agents"
+  notes: >-
+    Baris Ari directed the project. AI agents chose the targets, wrote the proofs in Solution.lean
+    and this text, and ran the checks. All of them ran on Claude Opus 5.6.
+fidelity:
+  divergences: >-
+    Orthogonality for the trace inner product is part of the definition, where the paper asks for
+    trace zero away from the identity; given the other conditions these are equivalent. Monomial
+    means conjugation by one unitary, which for nice error bases agrees with two-sided equivalence.
+    Other results of the paper are not stated here.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Separate barislabs AI agents (Claude Opus 5.6)"]
+  notes: >-
+    One reviewing agent checked and shortened the proof that a non-monomial basis exists. A second
+    checked the step to the negative answer, the definitions against arXiv version 1 of the paper,
+    and recompiled the file. The proofs were then moved
+    into this package and recompiled. A separate agent compared the package with formal-conjectures
+    and with the reviewed proofs as text, and its corrections to the README and this file were made. It
+    did not recompile or re-check the mathematics. No human mathematical review is claimed.
+alignment:
+  namespace: OpenQuantumProblem6
+  statements:
+    - source: "Klappenecker and Rötteler: a nice error basis that is not monomial"
+      lean: OpenQuantumProblem6.exists_non_monomial_nice_error_basis
+      module: Solution
+      status: proved
+    - source: "Open Quantum Problem 6, negative answer"
+      lean: OpenQuantumProblem6.is_every_nice_error_basis_shift_and_multiply
+      module: Solution
+      status: proved
+acknowledgements: >-
+  Andreas Klappenecker and Martin Rötteler for the theorem, the formal-conjectures authors for the
+  definitions, statements and lemmas, and the Mathlib community.
